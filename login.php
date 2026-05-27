@@ -1,0 +1,62 @@
+<?php 
+include "init.php";
+$smsg = "";
+$emsg = "";
+if(isset($_POST['submit'])){
+   $username= isset($_POST['username']) ? $_POST['username'] : '';
+   $password =  isset($_POST['password']) ? $_POST['password'] : '';
+
+  $user = user_login($username,$password);
+  if($user){
+        $smsg = "وصل شدیا";
+
+        $_SESSION['user'] = $user['ID'];
+
+        redirect("panel.php");
+  }
+  $emsg = "اشتب بود";
+}
+?>
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ورود به پنل کاربری</title>
+    <link rel="stylesheet" href="https://dl.daneshjooyar.com/mvie/Moodi_Hamed/assets/css/font-yekanbakh-vf.css">
+    <link rel="stylesheet" href="style/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <?php if($emsg || $smsg): ?>
+        <div class="message success">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="m14 16.16-3.96-3.96M13.96 12.24 10 16.2M10 6h4c2 0 2-1 2-2 0-2-1-2-2-2h-4C9 2 8 2 8 4s1 2 2 2Z" stroke="#FF8A65" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16 4.02c3.33.18 5 1.41 5 5.98v6c0 4-1 6-6 6H9c-5 0-6-2-6-6v-6c0-4.56 1.67-5.8 5-5.98" stroke="#FF8A65" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <p>
+                <?php  echo $emsg ?>
+                <?php  echo $smsg ?>
+            </p>
+        </div><!--.message-->
+        <?php endif ?>
+        <form action="" method='POST'>
+            <h1>ورود به سایت</h1>
+            <div class="form-group">
+                <label for="username">نام کاربری</label>
+                <input require type="text" id="username" name="username" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="password">گذرواژه</label>
+                <input require type="text" id="password" name="password" class="form-control">
+            </div>
+            <div class="switch-group">
+                <input type="checkbox" name="remember" id="remember">
+                <label for="remember">
+                    مرا به خاطر بسپر
+                </label>
+            </div>
+            <button name='submit' class="btn btn-primary">ورود به حساب کاربری</button>
+            <br>
+            
+        </form>
+    </div><!--.login-container-->
+</body>
+</html>

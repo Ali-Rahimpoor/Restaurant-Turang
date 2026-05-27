@@ -1,0 +1,13 @@
+// import "./src/common.js";
+// import "./src/components/storage.js";
+// import "./src/components/menu.js";
+// import './src/components/search.js';
+// import "./src/helpers/overlay.js";
+// import "./src/components/productList.js";
+// import "./src/components/offer.js";
+// import "./src/components/silder.js";
+// import "./src/helpers/message.js";
+// import './src/components/contactForm.js';
+// import './src/components/cart.js';
+// import "./src/components/checkout.js";
+// import "./src/components/favourite.js";
